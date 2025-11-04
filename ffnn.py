@@ -12,7 +12,6 @@ from argparse import ArgumentParser
  
 unk = '<UNK>'
  
-# ========== MODEL DEFINITION ==========
 class FFNN(nn.Module):
     def __init__(self, input_dim, h):
         super(FFNN, self).__init__()
@@ -28,16 +27,13 @@ class FFNN(nn.Module):
         return self.loss(predicted_vector, gold_label)
  
     def forward(self, input_vector):
-        # Hidden layer
         h = self.activation(self.W1(input_vector))
-        # Output layer
         z = self.W2(h)
-        # Log probability distribution
         predicted_vector = self.softmax(z.view(1, -1))
         return predicted_vector
  
  
-# ========== DATA UTILITIES ==========
+
  
 def make_vocab(data):
     vocab = set()
@@ -78,7 +74,7 @@ def load_data(train_data, val_data):
     return tra, val
  
  
-# ========== MAIN SCRIPT ==========
+
  
 if __name__ == "__main__":
     parser = ArgumentParser()
@@ -110,7 +106,7 @@ if __name__ == "__main__":
  
     if args.load_model:
         model.load_state_dict(torch.load(args.load_model))
-        print(f"✅ Loaded pretrained model from {args.load_model}")
+        print(f" Loaded pretrained model from {args.load_model}")
  
     if args.do_train:
         print(f"========== Training for {args.epochs} epochs ==========")
@@ -144,7 +140,7 @@ if __name__ == "__main__":
             print(f"Training accuracy for epoch {epoch + 1}: {correct / total:.4f}")
             print(f"Training time: {time.time() - start_time:.2f}s")
  
-            # Validation
+           
             model.eval()
             correct, total = 0, 0
             for input_vector, gold_label in valid_data:
@@ -154,15 +150,15 @@ if __name__ == "__main__":
                 total += 1
             print(f"Validation accuracy for epoch {epoch + 1}: {correct / total:.4f}")
  
-        # Save model and vocab
+       
         if args.save_model:
             os.makedirs(os.path.dirname(args.save_model), exist_ok=True)
             torch.save(model.state_dict(), args.save_model)
-            print(f"✅ Saved model to {args.save_model}")
+            print(f" Saved model to {args.save_model}")
  
         if args.vocab_file:
             os.makedirs(os.path.dirname(args.vocab_file), exist_ok=True)
             with open(args.vocab_file, "wb") as f:
                 pickle.dump((vocab, word2index, index2word), f)
-            print(f"✅ Saved vocab to {args.vocab_file}")
+            print(f" Saved vocab to {args.vocab_file}")
  

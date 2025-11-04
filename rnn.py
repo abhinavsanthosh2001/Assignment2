@@ -27,13 +27,9 @@ class RNN(nn.Module):
         return self.loss(predicted_vector, gold_label)
  
     def forward(self, inputs):
-        # inputs: (seq_len, batch=1, input_dim)
         outputs, hidden = self.rnn(inputs)
-        # Sum the output representations for all time steps
         summed_output = torch.sum(outputs, dim=0)
-        # Pass through linear layer
         z = self.W(summed_output)
-        # Obtain probability distribution
         predicted_vector = self.softmax(z)
         return predicted_vector
  
@@ -73,7 +69,7 @@ if __name__ == "__main__":
  
     if args.load_model:
         model.load_state_dict(torch.load(args.load_model))
-        print(f"✅ Loaded pretrained model from {args.load_model}")
+        print(f" Loaded pretrained model from {args.load_model}")
  
     if args.do_train:
         print(f"========== Training for {args.epochs} epochs ==========")
@@ -110,7 +106,6 @@ if __name__ == "__main__":
             train_acc = correct / total
             print(f"Training accuracy for epoch {epoch + 1}: {train_acc:.4f}")
  
-            # Validation
             model.eval()
             correct, total = 0, 0
             for input_words, gold_label in valid_data:
@@ -135,5 +130,5 @@ if __name__ == "__main__":
         if args.save_model:
             os.makedirs(os.path.dirname(args.save_model), exist_ok=True)
             torch.save(model.state_dict(), args.save_model)
-            print(f"✅ Saved model to {args.save_model}")
+            print(f" Saved model to {args.save_model}")
  
